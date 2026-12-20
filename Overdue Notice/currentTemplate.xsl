@@ -6,6 +6,12 @@
 	<xsl:include href="footer.xsl"/>
 	<xsl:include href="style.xsl"/>
 	<xsl:include href="recordTitle.xsl"/>
+	<!-- Spacing between paragraphs -->
+	<xsl:variable name="rowStyle">margin:0 0 10px 0;</xsl:variable>
+	<!-- Spacing after each item in the loan list -->
+	<xsl:variable name="itemStyle">margin:0 0 15px 0;</xsl:variable>
+	<!-- Each field line inside an item (no gap between lines) -->
+	<xsl:variable name="fieldStyle">margin:0;</xsl:variable>
 	<xsl:template match="/">
 		<html>
 			<head>
@@ -20,95 +26,53 @@
 				<!-- header.xsl -->
 				<xsl:call-template name="senderReceiver"/>
 				<!-- SenderReceiver.xsl -->
-				<br/>
 				<xsl:call-template name="toWhomIsConcerned"/>
 				<!-- mailReason.xsl -->
 				<div class="messageArea">
 					<div class="messageBody">
-						<table cellspacing="0" cellpadding="5" border="0">
-							<tr>
-								<td>
-									<p>For information on returning library material, see <a href="https://libraries.wsu.edu/how-do-i/return-books/">How Do I Return Books or Other Items?</a>. Please remember to return your library materials before you leave WSU so you do not have any outstanding items on your account. For questions about renewals, please contact us at the link below.</p>
-								</td>
-							</tr>
-							<!--Summit Survey-->
-							<!--<xsl:if test="count(notification_data/item_loans/item_loan/location_name[contains(text(), 'Summit')]) &gt; 0">
-<tr><td><strong>Beginning in January 2021, Summit materials may be renewed once. Please tell us what you think of this new option by responding to this <a href="https://forms.gle/ys62gpwxbimhZn348">three question survey.</a> Your responses will help us improve the service. </strong></td></tr>
-</xsl:if>-->
-							<!--<p><b>Covid-19 Closure Updates</b></p>-->
-							<!--<p>We've automatically renewed most WSU-owned items for all faculty, staff, and students to September 27, 2021. 14-day juvenile material will be autorenewed until May 7, 2021. Summit, Interlibrary Loan, Reserves, equipment, media, and special collections were not automatically renewed. Please view due dates in your Search It account for your current loans.</p>-->
-							<!--<p><b>Pullman patrons:</b></p>-->
-							<!--<p>For Interlibrary Loan materials, you can request renewal through your ILLiad account or email libraries.ill@wsu.edu.</p>-->
-							<!--<p>You can renew Summit materials once in your Search It account. All patrons can return any Summit items to <a href="https://www.orbiscascade.org/member/">Summit libraries</a>, though some libraries may be closed.</p>-->
-							<!--<p>To return items by mail, please email us your current mailing address at libraries.ill@wsu.edu and we will send you a postage-paid address label.</p>-->
-							<!--<p>Pullman campus libraries are closed to the public at least through Spring Semester 2021.</p>-->
-							<!--<p>Feel free to return items in person if you are in Pullman: Holland &amp; Terrell has a book return slot available to the left of the entrance. Owen Library and the Animal Health Library have book drops located near their entrances. Any WSU items may be returned to any WSU campus library in the state.</p>-->
-							<!--<p><b>Vancouver, Tri Cities, or Spokane patrons:</b></p>-->
-							<!--<p>Please contact your library with any questions <a href="https://library.vancouver.wsu.edu/">WSU Vancouver Library</a>, <a href="https://tricities.wsu.edu/wsu-tri-cities-library/">WSU Tri-Cities Library</a>, or <a href="https://spokane.wsu.edu/library/">WSU Spokane Academic Library</a>.</p>-->
-							<tr>
-								<td>@@message@@
-					<br/>
-									<br/>
-								</td>
-							</tr>
-							<tr>
-								<td>
-									<b>@@loans@@</b>
-								</td>
-							</tr>
-							<tr>
-								<td>
-									<table cellpadding="5" class="listing">
-										<xsl:attribute name="style">
-											<xsl:call-template name="mainTableStyleCss"/>
-											<!-- style.xsl -->
-										</xsl:attribute>
-										<tr>
-											<th>@@title@@</th>
-											<th>@@description@@</th>
-											<th>@@author@@</th>
-											<th>@@due_date@@</th>
-											<th>@@library@@</th>
-										</tr>
-										<xsl:for-each select="notification_data/item_loans/item_loan">
-											<tr>
-												<td>
-													<xsl:value-of select="title"/>
-												</td>
-												<td>
-													<xsl:value-of select="description"/>
-												</td>
-												<td>
-													<xsl:value-of select="author"/>
-												</td>
-												<td>
-													<xsl:value-of select="new_due_date_str"/>
-												</td>
-												<td>
-													<xsl:value-of select="library_name"/>
-												</td>
-											</tr>
-										</xsl:for-each>
-									</table>
-								</td>
-							</tr>
-						</table>
-						<br/>
-						<br/>
-				@@additional_info_1@@
-			<br/>
-			@@additional_info_2@@
-				<br/>
-						<table>
-							<!--<tr><td>@@sincerely@@</td></tr>deleted;herbison-->
-							<!--<tr><td>@@department@@</td></tr>-->
-						</table>
+						<p style="{$rowStyle}">For information on returning library material, see <a href="https://libraries.wsu.edu/how-do-i/return-books/">How Do I Return Books or Other Items?</a>. Please remember to return your library materials before you leave WSU so you do not have any outstanding items on your account.</p>
+						<p style="{$rowStyle}">@@message@@</p>
+						<p style="{$rowStyle}">
+							<b>@@loans@@</b>
+						</p>
+						<xsl:for-each select="notification_data/item_loans/item_loan">
+							<div style="{$itemStyle}">
+								<xsl:if test="normalize-space(title)">
+									<p style="{$fieldStyle}">
+										<strong>@@title@@: </strong>
+										<xsl:value-of select="title"/>
+									</p>
+								</xsl:if>
+								<xsl:if test="normalize-space(description)">
+									<p style="{$fieldStyle}">
+										<strong>@@description@@: </strong>
+										<xsl:value-of select="description"/>
+									</p>
+								</xsl:if>
+								<xsl:if test="normalize-space(author)">
+									<p style="{$fieldStyle}">
+										<strong>@@author@@: </strong>
+										<xsl:value-of select="author"/>
+									</p>
+								</xsl:if>
+								<xsl:if test="normalize-space(new_due_date_str)">
+									<p style="{$fieldStyle}">
+										<strong>@@due_date@@: </strong>
+										<xsl:value-of select="new_due_date_str"/>
+									</p>
+								</xsl:if>
+								<xsl:if test="normalize-space(library_name)">
+									<p style="{$fieldStyle}">
+										<strong>@@library@@: </strong>
+										<xsl:value-of select="library_name"/>
+									</p>
+								</xsl:if>
+							</div>
+						</xsl:for-each>
 					</div>
 				</div>
 				<!-- footer.xsl -->
 				<xsl:call-template name="lastFooter"/>
-				<!--<xsl:call-template name="myAccount" />-->
-				<!--<xsl:call-template name="contactUs" />-->
 			</body>
 		</html>
 	</xsl:template>
