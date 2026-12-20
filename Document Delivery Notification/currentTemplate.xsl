@@ -21,11 +21,12 @@
 		<xsl:value-of select='substring-after($SAML_URL,"digitalDoc=")'/>
 	</xsl:variable>
 	<xsl:variable name="GOOD_SAML_URL">
-		<xsl:value-of select='concat("https://alliance-wsu.alma.exlibrisgroup.com/services/login?auth=SAML&amp;idpCode=SAML_OKTA_PRIMOVE&amp;digitalDoc=",$DOCID)'/>
+		<!-- <xsl:value-of select='concat("https://alliance-wsu.alma.exlibrisgroup.com/services/login?auth=SAML&amp;idpCode=SAML_OKTA_PRIMOVE&amp;digitalDoc=",$DOCID)'/> -->
+		<xsl:value-of select='concat("https://searchit.libraries.wsu.edu/services/login?auth=SAML&amp;idpCode=SAML_OKTA_PRIMOVE&amp;institution=01ALLIANCE_WSU&amp;digitalDoc=",$DOCID)'/>
 	</xsl:variable>
 	<!-- GOOD_SAML_URL select ends -->
-	<!-- Spacing that replaces the old table's cellpadding="5" -->
-	<xsl:variable name="rowStyle">padding:5px;</xsl:variable>
+	<!-- Spacing between paragraphs (same as the other letters) -->
+	<xsl:variable name="rowStyle">margin:0 0 10px 0;</xsl:variable>
 	<xsl:template match="/">
 		<html>
 			<xsl:if test="notification_data/languages/string">
@@ -50,75 +51,50 @@
 				<!-- SenderReceiver.xsl -->
 				<div class="messageArea">
 					<div class="messageBody">
-						<br/>
-						<div style="{$rowStyle}">@@your_request@@.</div>
-						<div style="{$rowStyle}">@@title@@: <xsl:value-of select="notification_data/phys_item_display/title"/>
-						</div>
-						<xsl:if test="((notification_data/download_url_local != '' ) or (notification_data/download_url_saml != '') or (notification_data/download_url_cas != ''))">
-							<div style="{$rowStyle}">@@to_see_the_resource@@</div>
+						<p style="{$rowStyle}">@@your_request@@.</p>
+						<xsl:if test="normalize-space(notification_data/phys_item_display/title)">
+							<p style="{$rowStyle}">
+								<strong>@@title@@: </strong>
+								<xsl:value-of select="notification_data/phys_item_display/title"/>
+							</p>
 						</xsl:if>
-						<xsl:if test="notification_data/download_url_local != ''">
-<!--
-              <div style="{$rowStyle}">@@for_local_users@@<a>
-                  <xsl:attribute name="href">
-                    <xsl:value-of select="notification_data/download_url_local" />
-                  </xsl:attribute>@@click_here@@</a>
-              </div>
--->
+						<xsl:if test="((notification_data/download_url_local != '' ) or (notification_data/download_url_saml != '') or (notification_data/download_url_cas != ''))">
+							<p style="{$rowStyle}">@@to_see_the_resource@@</p>
 						</xsl:if>
 						<xsl:if test="notification_data/download_url_saml != ''">
-							<div style="{$rowStyle}">
+							<p style="{$rowStyle}">
 								<a>
 									<xsl:attribute name="href">
-										<xsl:value-of select="notification_data/download_url_saml"/>
+										<xsl:value-of select="$GOOD_SAML_URL"/>
 									</xsl:attribute>@@for_saml_users@@@@click_here@@</a>
-							</div>
-<!--
-              <div style="{$rowStyle}">
-                <a>
-                  <xsl:attribute name="href">
-                    <xsl:value-of select="$GOOD_SAML_URL"/>
-                  </xsl:attribute>@@for_saml_users@@@@click_here@@</a>
-              </div>
--->
-							<div style="{$rowStyle}">Or, download the document from Search It &gt; My Account &gt; Requests.</div>
-						</xsl:if>
-						<xsl:if test="notification_data/download_url_cas != ''">
-<!--
-              <div style="{$rowStyle}">@@for_cas_users@@<a>
-                  <xsl:attribute name="href">
-                    <xsl:value-of select="notification_data/download_url_cas" />
-                  </xsl:attribute>@@click_here@@</a>
-              </div>
--->
+							</p>
+							<p style="{$rowStyle}">Or, download the document from Search It &gt; My Account &gt; Requests.</p>
 						</xsl:if>
 						<xsl:choose>
 							<xsl:when test="notification_data/borrowing_document_delivery_max_num_of_views != ''">
-								<div style="{$rowStyle}">@@max_num_of_views@@</div>
+								<p style="{$rowStyle}">@@max_num_of_views@@</p>
 							</xsl:when>
 							<xsl:when test="(notification_data/request/document_delivery_max_num_of_views != '') and ((notification_data/download_url_local != '' ) or (notification_data/download_url_saml != '') or (notification_data/download_url_cas != ''))">
-								<div style="{$rowStyle}">@@max_num_of_views@@</div>
+								<p style="{$rowStyle}">@@max_num_of_views@@</p>
 							</xsl:when>
 						</xsl:choose>
 						<xsl:if test="/notification_data/url_list/string">
-							<div style="{$rowStyle}">@@attached_are_the_urls@@:</div>
+							<p style="{$rowStyle}">@@attached_are_the_urls@@:</p>
 							<xsl:for-each select="/notification_data/url_list/string">
-								<div style="{$rowStyle}">
+								<p style="{$rowStyle}">
 									<a>
 										<xsl:attribute name="href">
 											<xsl:value-of select="."/>
 										</xsl:attribute>
 										<xsl:value-of select="."/>
 									</a>
-								</div>
+								</p>
 							</xsl:for-each>
 						</xsl:if>
-						<div style="{$rowStyle}">
-							<p>Please contact Washington State University Libraries at the following email if you require assistance with accessing the delivered material: libraries.ill@wsu.edu (or reply to this email).</p>
-							<p>
-								<strong>Notice of Copyright: </strong>Washington State Libraries follow and protect the Copyright Law of the United States (Title 17, US Code), specifically governing copies of any copyrighted material.  Persons requesting copies are liable for any infringement.</p>
-						</div>
-						<div style="{$rowStyle}">@@sincerely@@<br/>@@department@@</div>
+						<p style="{$rowStyle}">Please contact Washington State University Libraries at the following email if you require assistance with accessing the delivered material: libraries.ill@wsu.edu (or reply to this email).</p>
+						<p style="{$rowStyle}">
+							<strong>Notice of Copyright: </strong>Washington State Libraries follow and protect the Copyright Law of the United States (Title 17, US Code), specifically governing copies of any copyrighted material.  Persons requesting copies are liable for any infringement.</p>
+						<p style="{$rowStyle}">@@sincerely@@<br/>@@department@@</p>
 					</div>
 				</div>
 				<xsl:call-template name="lastFooter"/>
