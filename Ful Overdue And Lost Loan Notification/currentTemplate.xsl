@@ -1,116 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<xsl:stylesheet version="1.0"
-xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
-
-<xsl:include href="header.xsl" />
-<xsl:include href="senderReceiver.xsl" />
-<xsl:include href="footer.xsl" />
-<xsl:include href="style.xsl" />
-
-<xsl:template match="/">
-	<html>
-		<head>
-		<xsl:call-template name="generalStyle" />
-		</head>
-
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<xsl:include href="header.xsl"/>
+	<xsl:include href="senderReceiver.xsl"/>
+	<xsl:include href="footer.xsl"/>
+	<xsl:include href="style.xsl"/>
+	<!-- Spacing between paragraphs -->
+	<xsl:variable name="rowStyle">margin:0 0 10px 0;</xsl:variable>
+	<!-- Spacing after each item in the lost item list -->
+	<xsl:variable name="itemStyle">margin:0 0 15px 0;</xsl:variable>
+	<!-- Each field line inside an item (no gap between lines) -->
+	<xsl:variable name="fieldStyle">margin:0;</xsl:variable>
+	<!-- Each fine/fee line, indented under its label -->
+	<xsl:variable name="fineStyle">margin:0 0 0 20px;</xsl:variable>
+	<xsl:template match="/">
+		<html>
+			<head>
+				<xsl:call-template name="generalStyle"/>
+			</head>
 			<body>
-			<xsl:attribute name="style">
-				<xsl:call-template name="bodyStyleCss" /> <!-- style.xsl -->
-			</xsl:attribute>
-
-				<xsl:call-template name="head" /> <!-- header.xsl -->
-				<xsl:call-template name="senderReceiver" /> <!-- SenderReceiver.xsl -->
-
-				<br />
-
-
-				<table cellspacing="0" cellpadding="5" border="0">
-				<tr>
-				<td>
-					<h>@@inform_you_item_below@@ Contact your local library at <a href = "https://libraries.wsu.edu/access-services/">https://libraries.wsu.edu/access-services/</a>.</h>
-					<!--<h>@@borrowed_by_you@@ @@decalred_as_lost@@</h>-->
-				</td>
-				</tr>
-				</table>
-
-				<table cellpadding="5" class="listing">
-					<xsl:attribute name="style">
-						<xsl:call-template name="mainTableStyleCss" /> <!-- style.xsl -->
-					</xsl:attribute>
-
-					<xsl:for-each select="notification_data/loans_by_library/library_loans_for_display">
-						<tr>
-							<td>
-								<table cellpadding="5" class="listing">
-									<xsl:attribute name="style">
-										<xsl:call-template name="mainTableStyleCss" />
-									</xsl:attribute>
-									<tr align="center" bgcolor="#f5f5f5">
-										<td colspan="8">
-											<h3><xsl:value-of select="organization_unit/name" />: <xsl:value-of select="organization_unit/phone/phone" /></h3>
-										</td>
-									</tr>
-									<tr>
-										<th>@@lost_item@@</th>
-										<th>@@description@@</th>
-										<th>@@library@@</th>
-										<th>@@loan_date@@</th>
-										<th>@@due_date@@</th>
-										<th>@@barcode@@</th>
-										<th>@@call_number@@</th>
-										<th>@@charged_with_fines_fees@@</th>
-									</tr>
-
-									<xsl:for-each select="item_loans/overdue_and_lost_loan_notification_display">
-										<tr>
-											<td><xsl:value-of select="item_loan/title"/></td>
-											<td><xsl:value-of select="item_loan/description"/></td>
-											<td><xsl:value-of select="physical_item_display_for_printing/library_name"/></td>
-											<td><xsl:value-of select="item_loan/loan_date"/></td>
-											<td><xsl:value-of select="item_loan/new_due_date_str"/></td>
-											<td><xsl:value-of select="item_loan/barcode"/></td>
-											<td><xsl:value-of select="physical_item_display_for_printing/call_number"/></td>
-											<td>
-												<xsl:for-each select="fines_fees_list/user_fines_fees">
-													<b><xsl:value-of select="fine_fee_type_display"/>: </b><xsl:value-of select="fine_fee_ammount/sum"/>&#160;<xsl:value-of select="fine_fee_ammount/currency"/>&#160;<xsl:value-of select="ff"/>
-													<br />
-												</xsl:for-each>
-											</td>
-										</tr>
-									</xsl:for-each>
-								</table>
-							</td>
-						</tr>
-						<hr/><br/>
+				<xsl:attribute name="style">
+					<xsl:call-template name="bodyStyleCss"/>
+					<!-- style.xsl -->
+				</xsl:attribute>
+				<xsl:call-template name="head"/>
+				<!-- header.xsl -->
+				<xsl:call-template name="senderReceiver"/>
+				<!-- SenderReceiver.xsl -->
+				<div class="messageArea">
+					<div class="messageBody">
+						<p style="{$rowStyle}">@@inform_you_item_below@@ Contact your local library at <a href="https://libraries.wsu.edu/access-services/">https://libraries.wsu.edu/access-services/</a>.</p>
+						<xsl:for-each select="notification_data/loans_by_library/library_loans_for_display">
+							<!-- Library name and phone, as a shaded heading -->
+							<h2 style="background-color:#f5f5f5; padding:5px; margin:20px 0 10px 0;">
+								<xsl:value-of select="organization_unit/name"/>
+								<xsl:if test="normalize-space(organization_unit/phone/phone)">: <xsl:value-of select="organization_unit/phone/phone"/>
+								</xsl:if>
+							</h2>
+							<xsl:for-each select="item_loans/overdue_and_lost_loan_notification_display">
+								<div style="{$itemStyle}">
+									<xsl:if test="normalize-space(item_loan/title)">
+										<p style="{$fieldStyle}">
+											<strong>@@lost_item@@: </strong>
+											<xsl:value-of select="item_loan/title"/>
+										</p>
+									</xsl:if>
+									<xsl:if test="normalize-space(item_loan/description)">
+										<p style="{$fieldStyle}">
+											<strong>@@description@@: </strong>
+											<xsl:value-of select="item_loan/description"/>
+										</p>
+									</xsl:if>
+									<xsl:if test="normalize-space(physical_item_display_for_printing/library_name)">
+										<p style="{$fieldStyle}">
+											<strong>@@library@@: </strong>
+											<xsl:value-of select="physical_item_display_for_printing/library_name"/>
+										</p>
+									</xsl:if>
+									<xsl:if test="normalize-space(item_loan/loan_date)">
+										<p style="{$fieldStyle}">
+											<strong>@@loan_date@@: </strong>
+											<xsl:value-of select="item_loan/loan_date"/>
+										</p>
+									</xsl:if>
+									<xsl:if test="normalize-space(item_loan/new_due_date_str)">
+										<p style="{$fieldStyle}">
+											<strong>@@due_date@@: </strong>
+											<xsl:value-of select="item_loan/new_due_date_str"/>
+										</p>
+									</xsl:if>
+									<xsl:if test="normalize-space(item_loan/barcode)">
+										<p style="{$fieldStyle}">
+											<strong>@@barcode@@: </strong>
+											<xsl:value-of select="item_loan/barcode"/>
+										</p>
+									</xsl:if>
+									<xsl:if test="normalize-space(physical_item_display_for_printing/call_number)">
+										<p style="{$fieldStyle}">
+											<strong>@@call_number@@: </strong>
+											<xsl:value-of select="physical_item_display_for_printing/call_number"/>
+										</p>
+									</xsl:if>
+									<xsl:if test="fines_fees_list/user_fines_fees">
+										<p style="{$fieldStyle}">
+											<strong>@@charged_with_fines_fees@@:</strong>
+										</p>
+										<xsl:for-each select="fines_fees_list/user_fines_fees">
+											<p style="{$fineStyle}">
+												<b>
+													<xsl:value-of select="fine_fee_type_display"/>: </b>
+												<xsl:value-of select="fine_fee_ammount/sum"/>&#160;<xsl:value-of select="fine_fee_ammount/currency"/>&#160;<xsl:value-of select="ff"/>
+											</p>
+										</xsl:for-each>
+									</xsl:if>
+								</div>
+							</xsl:for-each>
 						</xsl:for-each>
 						<xsl:if test="notification_data/overdue_notification_fee_amount/sum !=''">
-						<tr>
-							<td>
+							<p style="{$rowStyle}">
 								<b>@@overdue_notification_fee@@ </b>
 								<xsl:value-of select="notification_data/overdue_notification_fee_amount/sum"/>&#160;<xsl:value-of select="notification_data/overdue_notification_fee_amount/currency"/>&#160;<xsl:value-of select="ff"/>
-							</td>
-						</tr>
+							</p>
 						</xsl:if>
-					<br />
-					<br />
-					@@additional_info_1@@
-					<br />
-					@@additional_info_2@@
-					<br />
-					<table>
-
-							<!--<tr><td>@@sincerely@@</td></tr>-->
-							<!--<tr><td>@@department@@</td></tr>-->
-
-					</table>
-				</table>
-<br />
-<hr></hr><p><strong>Library Fines Questions: <a href="https://libraries.wsu.edu/access-services/library-fines">https://libraries.wsu.edu/access-services/library-fines</a>.</strong></p>
-<br/>
-				<xsl:call-template name="lastFooter" /> <!-- footer.xsl -->
+						<p style="{$rowStyle}">
+							<strong>Library Fines Questions: <a href="https://libraries.wsu.edu/access-services/library-fines">https://libraries.wsu.edu/access-services/library-fines</a>.</strong>
+						</p>
+					</div>
+				</div>
+				<xsl:call-template name="lastFooter"/>
+				<!-- footer.xsl -->
 			</body>
-	</html>
-</xsl:template>
-
+		</html>
+	</xsl:template>
 </xsl:stylesheet>
