@@ -5,7 +5,7 @@
 </xsl:template>
 	<xsl:template name="lastFooter">
 		<!--<xsl:if test="notification_data/phys_item_display/owning_library_details/postal_code = '99164-5610'">-->
-		<p style="margin:0 0 10px 0;">
+		<p style="margin:20 0 10px 0;">
 			<strong>The WSU Libraries' goal is to provide excellent customer service. Let us know how we are doing by responding to this short survey: <a href="https://libraries.wsu.edu/access_services_survey">https://libraries.wsu.edu/access_services_survey</a>.</strong>
 		</p>
 		<!--</xsl:if>-->
