@@ -5,6 +5,14 @@
 	<xsl:include href="mailReason.xsl"/>
 	<xsl:include href="footer.xsl"/>
 	<xsl:include href="style.xsl"/>
+	<!-- Spacing between paragraphs -->
+	<xsl:variable name="rowStyle">margin:0 0 10px 0;</xsl:variable>
+	<!-- Spacing after each request in a list -->
+	<xsl:variable name="itemStyle">margin:0 0 15px 0;</xsl:variable>
+	<!-- Each field line inside a request (no gap between lines) -->
+	<xsl:variable name="fieldStyle">margin:0;</xsl:variable>
+	<!-- Section headings (h2 under the h1 letter name; sized like the old h3) -->
+	<xsl:variable name="sectionStyle">font-size:1.17em; margin:20px 0 10px 0;</xsl:variable>
 	<xsl:template match="/">
 		<html>
 			<head>
@@ -19,165 +27,85 @@
 				<!-- header.xsl -->
 				<xsl:call-template name="senderReceiver"/>
 				<!-- SenderReceiver.xsl -->
-				<br/>
-				<table cellspacing="0" cellpadding="5" border="0" style="float:left">
-					<xsl:attribute name="style">
-						<xsl:call-template name="mainTableStyleCss"/>
-						<!-- style.xsl -->
-					</xsl:attribute>
-					<xsl:if test="notification_data/non_active_requests/ful_request_interpated">
-						<tr>
-							<h3>@@not_active@@</h3>
-						</tr>
-						<tr>
-							<h>@@not_active_description@@</h>
-						</tr>
-						<tr>
-							<td>
-								<table>
-									<xsl:attribute name="style">
-										<xsl:call-template name="mainTableStyleCss"/>
-										<!-- style.xsl -->
-									</xsl:attribute>
-									<tr>
-										<xsl:attribute name="style">
-											<xsl:call-template name="headerTableStyleCss"/>
-											<!-- style.xsl -->
-										</xsl:attribute>
-										<th>@@type@@</th>
-										<th>@@title@@</th>
-										<th>@@author@@</th>
-										<th>@@place_in_queue@@</th>
-										<th>@@pickup_location@@</th>
-									</tr>
-									<xsl:for-each select="notification_data/non_active_requests/ful_request_interpated">
-										<tr>
-											<td>
-												<xsl:value-of select="request_type_display"/>
-											</td>
-											<td>
-												<xsl:value-of select="title_display"/>
-											</td>
-											<td>
-												<xsl:value-of select="author_display"/>
-											</td>
-											<td>
-												<xsl:value-of select="place_in_queue"/>
-											</td>
-											<td>
-												<xsl:value-of select="pickup_location_display"/>
-											</td>
-										</tr>
-									</xsl:for-each>
-								</table>
-								<hr/>
-								<br/>
-							</td>
-						</tr>
-					</xsl:if>
-					<xsl:if test="notification_data/process_requests/ful_request_interpated">
-						<tr>
-							<h3>@@in_process@@</h3>
-						</tr>
-						<tr>
-							<h>@@in_process_description@@</h>
-						</tr>
-						<tr>
-							<td>
-								<table>
-									<xsl:attribute name="style">
-										<xsl:call-template name="mainTableStyleCss"/>
-										<!-- style.xsl -->
-									</xsl:attribute>
-									<tr>
-										<xsl:attribute name="style">
-											<xsl:call-template name="headerTableStyleCss"/>
-											<!-- style.xsl -->
-										</xsl:attribute>
-										<th>@@type@@</th>
-										<th>@@title@@</th>
-										<th>@@author@@</th>
-										<th>@@status@@</th>
-										<th>@@pickup_location@@</th>
-									</tr>
-									<xsl:for-each select="notification_data/process_requests/ful_request_interpated">
-										<tr>
-											<td>
-												<xsl:value-of select="request_type_display"/>
-											</td>
-											<td>
-												<xsl:value-of select="title_display"/>
-											</td>
-											<td>
-												<xsl:value-of select="author_display"/>
-											</td>
-											<td>
-												<xsl:value-of select="request_status_display"/>
-											</td>
-											<td>
-												<xsl:value-of select="pickup_location_display"/>
-											</td>
-										</tr>
-									</xsl:for-each>
-								</table>
-								<hr/>
-								<br/>
-							</td>
-						</tr>
-					</xsl:if>
-					<xsl:if test="notification_data/hold_shelf_requests/ful_request_interpated">
-						<tr>
-							<td>
-								<b>@@on_hold_shelf@@</b>
-							</td>
-						</tr>
-						<tr>
-							<td>@@on_hold_shelf_description@@</td>
-						</tr>
-						<tr>
-							<td>
-								<table>
-									<xsl:attribute name="style">
-										<xsl:call-template name="mainTableStyleCss"/>
-										<!-- style.xsl -->
-									</xsl:attribute>
-									<tr>
-										<xsl:attribute name="style">
-											<xsl:call-template name="headerTableStyleCss"/>
-											<!-- style.xsl -->
-										</xsl:attribute>
-										<!--<th >@@type@@</th>-->
-										<th>@@title@@</th>
-										<th>@@author@@</th>
-										<!--<th>@@status@@</th>-->
-										<th>@@pickup_location@@</th>
-										<th>Items will be returned to the owning library on:</th>
-									</tr>
-									<xsl:for-each select="notification_data/hold_shelf_requests/ful_request_interpated">
-										<tr>
-											<!--<td><xsl:value-of select="request_type_display"/></td>-->
-											<td>
-												<xsl:value-of select="title_display"/>
-											</td>
-											<td>
-												<xsl:value-of select="author_display"/>
-											</td>
-											<!--<td><xsl:value-of select="request_status_display"/></td>-->
-											<td>
-												<xsl:value-of select="pickup_location_display"/>
-											</td>
-											<td>
-												<xsl:value-of select="work_flow_entity/expiration_date"/>
-											</td>
-										</tr>
-									</xsl:for-each>
-								</table>
-								<hr/>
-								<br/>
-							</td>
-						</tr>
-					</xsl:if>
-				</table>
+				<div class="messageArea">
+					<div class="messageBody">
+
+						<!-- Not active requests -->
+						<xsl:if test="notification_data/non_active_requests/ful_request_interpated">
+							<h2 style="{$sectionStyle}">@@not_active@@</h2>
+							<p style="{$rowStyle}">@@not_active_description@@</p>
+							<xsl:for-each select="notification_data/non_active_requests/ful_request_interpated">
+								<div style="{$itemStyle}">
+									<xsl:if test="normalize-space(request_type_display)">
+										<p style="{$fieldStyle}"><strong>@@type@@: </strong><xsl:value-of select="request_type_display"/></p>
+									</xsl:if>
+									<xsl:if test="normalize-space(title_display)">
+										<p style="{$fieldStyle}"><strong>@@title@@: </strong><xsl:value-of select="title_display"/></p>
+									</xsl:if>
+									<xsl:if test="normalize-space(author_display)">
+										<p style="{$fieldStyle}"><strong>@@author@@: </strong><xsl:value-of select="author_display"/></p>
+									</xsl:if>
+									<xsl:if test="normalize-space(place_in_queue)">
+										<p style="{$fieldStyle}"><strong>@@place_in_queue@@: </strong><xsl:value-of select="place_in_queue"/></p>
+									</xsl:if>
+									<xsl:if test="normalize-space(pickup_location_display)">
+										<p style="{$fieldStyle}"><strong>@@pickup_location@@: </strong><xsl:value-of select="pickup_location_display"/></p>
+									</xsl:if>
+								</div>
+							</xsl:for-each>
+						</xsl:if>
+
+						<!-- Requests in process -->
+						<xsl:if test="notification_data/process_requests/ful_request_interpated">
+							<h2 style="{$sectionStyle}">@@in_process@@</h2>
+							<p style="{$rowStyle}">@@in_process_description@@</p>
+							<xsl:for-each select="notification_data/process_requests/ful_request_interpated">
+								<div style="{$itemStyle}">
+									<xsl:if test="normalize-space(request_type_display)">
+										<p style="{$fieldStyle}"><strong>@@type@@: </strong><xsl:value-of select="request_type_display"/></p>
+									</xsl:if>
+									<xsl:if test="normalize-space(title_display)">
+										<p style="{$fieldStyle}"><strong>@@title@@: </strong><xsl:value-of select="title_display"/></p>
+									</xsl:if>
+									<xsl:if test="normalize-space(author_display)">
+										<p style="{$fieldStyle}"><strong>@@author@@: </strong><xsl:value-of select="author_display"/></p>
+									</xsl:if>
+									<xsl:if test="normalize-space(request_status_display)">
+										<p style="{$fieldStyle}"><strong>@@status@@: </strong><xsl:value-of select="request_status_display"/></p>
+									</xsl:if>
+									<xsl:if test="normalize-space(pickup_location_display)">
+										<p style="{$fieldStyle}"><strong>@@pickup_location@@: </strong><xsl:value-of select="pickup_location_display"/></p>
+									</xsl:if>
+								</div>
+							</xsl:for-each>
+						</xsl:if>
+
+						<!-- Requests on the hold shelf -->
+						<xsl:if test="notification_data/hold_shelf_requests/ful_request_interpated">
+							<h2 style="{$sectionStyle}">@@on_hold_shelf@@</h2>
+							<p style="{$rowStyle}">@@on_hold_shelf_description@@</p>
+							<xsl:for-each select="notification_data/hold_shelf_requests/ful_request_interpated">
+								<div style="{$itemStyle}">
+									<!--<p style="{$fieldStyle}"><strong>@@type@@: </strong><xsl:value-of select="request_type_display"/></p>-->
+									<xsl:if test="normalize-space(title_display)">
+										<p style="{$fieldStyle}"><strong>@@title@@: </strong><xsl:value-of select="title_display"/></p>
+									</xsl:if>
+									<xsl:if test="normalize-space(author_display)">
+										<p style="{$fieldStyle}"><strong>@@author@@: </strong><xsl:value-of select="author_display"/></p>
+									</xsl:if>
+									<!--<p style="{$fieldStyle}"><strong>@@status@@: </strong><xsl:value-of select="request_status_display"/></p>-->
+									<xsl:if test="normalize-space(pickup_location_display)">
+										<p style="{$fieldStyle}"><strong>@@pickup_location@@: </strong><xsl:value-of select="pickup_location_display"/></p>
+									</xsl:if>
+									<xsl:if test="normalize-space(work_flow_entity/expiration_date)">
+										<p style="{$fieldStyle}"><strong>Items will be returned to the owning library on: </strong><xsl:value-of select="work_flow_entity/expiration_date"/></p>
+									</xsl:if>
+								</div>
+							</xsl:for-each>
+						</xsl:if>
+
+					</div>
+				</div>
 				<xsl:call-template name="lastFooter"/>
 				<!-- footer.xsl -->
 			</body>
