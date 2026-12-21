@@ -15,6 +15,8 @@
 	<xsl:variable name="materialType" select="/notification_data/phys_item_display/material_type"/>
 	<xsl:variable name="articleTitle" select="/notification_data/incoming_request/title"/>
 	<xsl:variable name="chapterTitle" select="/notification_data/request_metadata/chapter_title"/>
+	<!-- Spacing between paragraphs -->
+	<xsl:variable name="rowStyle">margin:0 0 10px 0;</xsl:variable>
 	<xsl:template match="/">
 		<html>
 			<head>
@@ -31,81 +33,55 @@
 				<!-- SenderReceiver.xsl -->
 				<div class="messageArea">
 					<div class="messageBody">
-						<table cellspacing="0" cellpadding="5" border="0">
-							<tr>
-								<td>@@your_request@@.</td>
-							</tr>
-							<xsl:if test="$isDeposit='true'">
-								<tr>
-									<td>@@material@@:</td>
-								</tr>
-								<tr>
-									<td>
-										<a>
-											<xsl:attribute name="href">
-												<xsl:value-of select="notification_data/item_url"/>
-											</xsl:attribute>
-											<xsl:value-of select="notification_data/phys_item_display/title"/>
-										</a>
-									</td>
-								</tr>
+						<p style="{$rowStyle}">@@your_request@@.</p>
+
+						<xsl:if test="$isDeposit='true'">
+							<p style="{$rowStyle}">@@material@@:</p>
+							<p style="{$rowStyle}">
+								<a>
+									<xsl:attribute name="href">
+										<xsl:value-of select="notification_data/item_url"/>
+									</xsl:attribute>
+									<xsl:value-of select="notification_data/phys_item_display/title"/>
+								</a>
+							</p>
+						</xsl:if>
+
+						<xsl:if test="$isDigitalDocDelivery='true' or $isDeposit='false'">
+							<!-- DOCUMENT DELIVERY -->
+							<p style="{$rowStyle}">@@material@@: <xsl:value-of select="notification_data/phys_item_display/title"/></p>
+							<xsl:if test="normalize-space($articleTitle) and $materialType='Journal'">
+								<p style="{$rowStyle}">Article Title: <xsl:value-of select="$articleTitle"/></p>
 							</xsl:if>
-							<xsl:if test="$isDigitalDocDelivery='true' or $isDeposit='false'">
-								<!-- DOCUMENT DELIVERY -->
-								<tr>
-									<td>@@material@@: <xsl:value-of select="notification_data/phys_item_display/title"/>
-									</td>
-								</tr>
-								<xsl:if test="$articleTitle and $materialType='Journal'">
-									<tr>
-										<td>Article Title: <xsl:value-of select="$articleTitle"/>
-										</td>
-									</tr>
-								</xsl:if>
-								<xsl:if test="$chapterTitle and $materialType='Book'">
-									<tr>
-										<td>Chapter Title: <xsl:value-of select="$chapterTitle"/>
-										</td>
-									</tr>
-								</xsl:if>
-								<xsl:if test="$externalRequestId">
-									<tr>
-										<td>@@the_request_relates@@: <xsl:value-of select="$externalRequestId"/>
-										</td>
-									</tr>
-								</xsl:if>
-								<xsl:if test="/notification_data/url_list[string]">
-									<tr>
-										<td>@@attached_are_the_urls@@:</td>
-									</tr>
-									<xsl:for-each select="/notification_data/attachments_list/attachments">
-										<xsl:if test="url">
-											<tr>
-												<td>
-													<a>
-														<xsl:attribute name="href">
-															<xsl:value-of select="url"/>
-														</xsl:attribute>
-														<xsl:value-of select="url"/>
-													</a>
-												</td>
-											</tr>
-										</xsl:if>
-									</xsl:for-each>
-								</xsl:if>
+							<xsl:if test="normalize-space($chapterTitle) and $materialType='Book'">
+								<p style="{$rowStyle}">Chapter Title: <xsl:value-of select="$chapterTitle"/></p>
 							</xsl:if>
-							<tr>
-								<td/>
-							</tr>
-							<tr>
-								<td>Note: please save the attached scan and/or email for your records.</td>
-							</tr>
-							<tr>
-								<td>
-									<!--@@sincerely@@deleted;Herbison-->
-									<br/>@@department@@</td>
-							</tr>
-						</table>
+							<xsl:if test="normalize-space($externalRequestId)">
+								<!-- Show only the part after "//" (e.g. "2//01ALLIANCEWSU0318516" becomes "01ALLIANCEWSU0318516") -->
+								<p style="{$rowStyle}">@@the_request_relates@@: <xsl:choose>
+										<xsl:when test="contains($externalRequestId, '//')"><xsl:value-of select="substring-after($externalRequestId, '//')"/></xsl:when>
+										<xsl:otherwise><xsl:value-of select="$externalRequestId"/></xsl:otherwise>
+									</xsl:choose></p>
+							</xsl:if>
+							<xsl:if test="/notification_data/url_list[string]">
+								<p style="{$rowStyle}">@@attached_are_the_urls@@:</p>
+								<xsl:for-each select="/notification_data/attachments_list/attachments">
+									<xsl:if test="url">
+										<p style="{$rowStyle}">
+											<a>
+												<xsl:attribute name="href">
+													<xsl:value-of select="url"/>
+												</xsl:attribute>
+												<xsl:value-of select="url"/>
+											</a>
+										</p>
+									</xsl:if>
+								</xsl:for-each>
+							</xsl:if>
+						</xsl:if>
+
+						<p style="margin:20px 0 10px 0;">Note: please save the attached scan and/or email for your records.</p>
+						<p style="margin:20px 0 10px 0;">@@department@@</p>
 					</div>
 				</div>
 				<xsl:call-template name="lastFooter"/>
