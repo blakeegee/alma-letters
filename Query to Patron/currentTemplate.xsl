@@ -1,11 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
-<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
 	<xsl:include href="header.xsl"/>
 	<xsl:include href="senderReceiver.xsl"/>
 	<xsl:include href="mailReason.xsl"/>
 	<xsl:include href="footer.xsl"/>
 	<xsl:include href="style.xsl"/>
 	<xsl:include href="recordTitle.xsl"/>
+	<!--  Spacing between paragraphs  -->
+	<xsl:variable name="rowStyle">margin:0 0 10px 0;</xsl:variable>
+	<!--  Each field line inside a block (no gap between lines)  -->
+	<xsl:variable name="fieldStyle">margin:0;</xsl:variable>
 	<xsl:template match="/">
 		<html>
 			<xsl:if test="notification_data/languages/string">
@@ -22,503 +25,313 @@
 			<body>
 				<xsl:attribute name="style">
 					<xsl:call-template name="bodyStyleCss"/>
-					<!-- style.xsl -->
+					<!--  style.xsl  -->
 				</xsl:attribute>
 				<xsl:call-template name="head"/>
-				<!-- header.xsl -->
-				<br/>
+				<!--  header.xsl  -->
 				<xsl:call-template name="toWhomIsConcerned"/>
-				<!-- mailReason.xsl -->
+				<!--  mailReason.xsl  -->
 				<div class="messageArea">
 					<div class="messageBody">
-						<table role='presentation' cellspacing="0" cellpadding="5" border="0">
-							<xsl:choose>
-								<xsl:when test="notification_data/query_type = 'Type_1_query_name'">
-									<tr>
-										<td>@@Type_1_query_line_1@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_1_query_line_2@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_1_query_line_3@@</td>
-									</tr>
-								</xsl:when>
-								<xsl:when test="notification_data/query_type = 'Type_2_query_name'">
-									<tr>
-										<td>@@Type_2_query_line_1@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_2_query_line_2@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_2_query_line_3@@</td>
-									</tr>
-								</xsl:when>
-								<xsl:when test="notification_data/query_type = 'Type_3_query_name'">
-									<tr>
-										<td>@@Type_3_query_line_1@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_3_query_line_2@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_3_query_line_3@@</td>
-									</tr>
-								</xsl:when>
-								<xsl:when test="notification_data/query_type = 'Type_4_query_name'">
-									<tr>
-										<td>@@Type_4_query_line_1@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_4_query_line_2@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_4_query_line_3@@</td>
-									</tr>
-								</xsl:when>
-								<xsl:when test="notification_data/query_type = 'Type_5_query_name'">
-									<tr>
-										<td>@@Type_5_query_line_1@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_5_query_line_2@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_5_query_line_3@@</td>
-									</tr>
-								</xsl:when>
-								<xsl:when test="notification_data/query_type = 'Type_6_query_name'">
-									<tr>
-										<td>@@Type_6_query_line_1@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_6_query_line_2@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_6_query_line_3@@</td>
-									</tr>
-								</xsl:when>
-								<xsl:when test="notification_data/query_type = 'Type_7_query_name'">
-									<tr>
-										<td>@@Type_7_query_line_1@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_7_query_line_2@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_7_query_line_3@@</td>
-									</tr>
-								</xsl:when>
-								<xsl:when test="notification_data/query_type = 'Type_8_query_name'">
-									<tr>
-										<td>@@Type_8_query_line_1@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_8_query_line_2@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_8_query_line_3@@</td>
-									</tr>
-								</xsl:when>
-								<xsl:when test="notification_data/query_type = 'Type_9_query_name'">
-									<tr>
-										<td>@@Type_9_query_line_1@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_9_query_line_2@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_9_query_line_3@@</td>
-									</tr>
-								</xsl:when>
-								<xsl:when test="notification_data/query_type = 'Type_10_query_name'">
-									<tr>
-										<td>@@Type_10_query_line_1@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_10_query_line_2@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_10_query_line_3@@</td>
-									</tr>
-								</xsl:when>
-								<xsl:when test="notification_data/query_type = 'Type_11_query_name'">
-									<tr>
-										<td>@@Type_11_query_line_1@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_11_query_line_2@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_11_query_line_3@@</td>
-									</tr>
-								</xsl:when>
-								<xsl:when test="notification_data/query_type = 'Type_12_query_name'">
-									<tr>
-										<td>@@Type_12_query_line_1@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_12_query_line_2@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_12_query_line_3@@</td>
-									</tr>
-								</xsl:when>
-								<xsl:when test="notification_data/query_type = 'Type_13_query_name'">
-									<tr>
-										<td>@@Type_13_query_line_1@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_13_query_line_2@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_13_query_line_3@@</td>
-									</tr>
-								</xsl:when>
-								<xsl:otherwise>
-									<tr>
-										<td>@@Type_1_query_line_1@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_1_query_line_2@@</td>
-									</tr>
-									<tr>
-										<td>@@Type_1_query_line_3@@</td>
-									</tr>
-								</xsl:otherwise>
-							</xsl:choose>
-						</table>
-						<table role='presentation'>
-							<xsl:if test="notification_data/query_note !=''">
-								<td>
-									<xsl:value-of select="notification_data/query_note"/>
-								</td>
+						<!--  Message lines for the query type  -->
+						<xsl:choose>
+							<xsl:when test="notification_data/query_type = 'Type_1_query_name'">
+								<p style="{$rowStyle}">@@Type_1_query_line_1@@</p>
+								<p style="{$rowStyle}">@@Type_1_query_line_2@@</p>
+								<p style="{$rowStyle}">@@Type_1_query_line_3@@</p>
+							</xsl:when>
+							<xsl:when test="notification_data/query_type = 'Type_2_query_name'">
+								<p style="{$rowStyle}">@@Type_2_query_line_1@@</p>
+								<p style="{$rowStyle}">@@Type_2_query_line_2@@</p>
+								<p style="{$rowStyle}">@@Type_2_query_line_3@@</p>
+							</xsl:when>
+							<xsl:when test="notification_data/query_type = 'Type_3_query_name'">
+								<p style="{$rowStyle}">@@Type_3_query_line_1@@</p>
+								<p style="{$rowStyle}">@@Type_3_query_line_2@@</p>
+								<p style="{$rowStyle}">@@Type_3_query_line_3@@</p>
+							</xsl:when>
+							<xsl:when test="notification_data/query_type = 'Type_4_query_name'">
+								<p style="{$rowStyle}">@@Type_4_query_line_1@@</p>
+								<p style="{$rowStyle}">@@Type_4_query_line_2@@</p>
+								<p style="{$rowStyle}">@@Type_4_query_line_3@@</p>
+							</xsl:when>
+							<xsl:when test="notification_data/query_type = 'Type_5_query_name'">
+								<p style="{$rowStyle}">@@Type_5_query_line_1@@</p>
+								<p style="{$rowStyle}">@@Type_5_query_line_2@@</p>
+								<p style="{$rowStyle}">@@Type_5_query_line_3@@</p>
+							</xsl:when>
+							<xsl:when test="notification_data/query_type = 'Type_6_query_name'">
+								<p style="{$rowStyle}">@@Type_6_query_line_1@@</p>
+								<p style="{$rowStyle}">@@Type_6_query_line_2@@</p>
+								<p style="{$rowStyle}">@@Type_6_query_line_3@@</p>
+							</xsl:when>
+							<xsl:when test="notification_data/query_type = 'Type_7_query_name'">
+								<p style="{$rowStyle}">@@Type_7_query_line_1@@</p>
+								<p style="{$rowStyle}">@@Type_7_query_line_2@@</p>
+								<p style="{$rowStyle}">@@Type_7_query_line_3@@</p>
+							</xsl:when>
+							<xsl:when test="notification_data/query_type = 'Type_8_query_name'">
+								<p style="{$rowStyle}">@@Type_8_query_line_1@@</p>
+								<p style="{$rowStyle}">@@Type_8_query_line_2@@</p>
+								<p style="{$rowStyle}">@@Type_8_query_line_3@@</p>
+							</xsl:when>
+							<xsl:when test="notification_data/query_type = 'Type_9_query_name'">
+								<p style="{$rowStyle}">@@Type_9_query_line_1@@</p>
+								<p style="{$rowStyle}">@@Type_9_query_line_2@@</p>
+								<p style="{$rowStyle}">@@Type_9_query_line_3@@</p>
+							</xsl:when>
+							<xsl:when test="notification_data/query_type = 'Type_10_query_name'">
+								<p style="{$rowStyle}">@@Type_10_query_line_1@@</p>
+								<p style="{$rowStyle}">@@Type_10_query_line_2@@</p>
+								<p style="{$rowStyle}">@@Type_10_query_line_3@@</p>
+							</xsl:when>
+							<xsl:when test="notification_data/query_type = 'Type_11_query_name'">
+								<p style="{$rowStyle}">@@Type_11_query_line_1@@</p>
+								<p style="{$rowStyle}">@@Type_11_query_line_2@@</p>
+								<p style="{$rowStyle}">@@Type_11_query_line_3@@</p>
+							</xsl:when>
+							<xsl:when test="notification_data/query_type = 'Type_12_query_name'">
+								<p style="{$rowStyle}">@@Type_12_query_line_1@@</p>
+								<p style="{$rowStyle}">@@Type_12_query_line_2@@</p>
+								<p style="{$rowStyle}">@@Type_12_query_line_3@@</p>
+							</xsl:when>
+							<xsl:when test="notification_data/query_type = 'Type_13_query_name'">
+								<p style="{$rowStyle}">@@Type_13_query_line_1@@</p>
+								<p style="{$rowStyle}">@@Type_13_query_line_2@@</p>
+								<p style="{$rowStyle}">@@Type_13_query_line_3@@</p>
+							</xsl:when>
+							<xsl:otherwise>
+								<p style="{$rowStyle}">@@Type_1_query_line_1@@</p>
+								<p style="{$rowStyle}">@@Type_1_query_line_2@@</p>
+								<p style="{$rowStyle}">@@Type_1_query_line_3@@</p>
+							</xsl:otherwise>
+						</xsl:choose>
+						<xsl:if test="normalize-space(notification_data/query_note)">
+							<p style="{$rowStyle}">
+								<xsl:value-of select="notification_data/query_note"/>
+							</p>
+						</xsl:if>
+						<!--  Request details  -->
+						<div style="margin:20px 0 0 0;">
+							<xsl:if test="normalize-space(notification_data/request/display/material_type)">
+								<p style="{$fieldStyle}">
+									<strong>@@format@@: </strong>
+									<xsl:value-of select="notification_data/request/display/material_type"/>
+								</p>
 							</xsl:if>
-						</table>
-						<br/>
-						<br/>
-						<table role='presentation' cellspacing="0" cellpadding="5" border="0">
-							<xsl:attribute name="style">
-								<xsl:call-template name="listStyleCss"/>
-								<!-- style.xsl -->
-							</xsl:attribute>
-							<xsl:if test="notification_data/request/display/material_type !=''">
-								<tr>
-									<td>
-										<strong> @@format@@:  </strong>
-										<xsl:value-of select="notification_data/request/display/material_type"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/title)">
+								<p style="{$fieldStyle}">
+									<strong>@@title@@: </strong>
+									<xsl:value-of select="notification_data/request/display/title"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/title !=''">
-								<tr>
-									<td>
-										<strong> @@title@@: </strong>
-										<xsl:value-of select="notification_data/request/display/title"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/journal_title)">
+								<p style="{$fieldStyle}">
+									<strong>@@journal_title@@: </strong>
+									<xsl:value-of select="notification_data/request/display/journal_title"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/journal_title !=''">
-								<tr>
-									<td>
-										<strong> @@journal_title@@: </strong>
-										<xsl:value-of select="notification_data/request/display/journal_title"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/author)">
+								<p style="{$fieldStyle}">
+									<strong>@@author@@: </strong>
+									<xsl:value-of select="notification_data/request/display/author"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/author !=''">
-								<tr>
-									<td>
-										<strong> @@author@@: </strong>
-										<xsl:value-of select="notification_data/request/display/author"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/autho_initials)">
+								<p style="{$fieldStyle}">
+									<strong>@@author_initials@@: </strong>
+									<xsl:value-of select="notification_data/request/display/autho_initials"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/autho_initials !=''">
-								<tr>
-									<td>
-										<strong> @@author_initials@@: </strong>
-										<xsl:value-of select="notification_data/request/display/autho_initials"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
-							</xsl:if>
-							<tr>
-								<td>
-									<xsl:if test="notification_data/request/display/publisher !=''">
-										<strong> @@publisher@@: </strong>
+							<!--  Publisher, place and date on one line, separated by spaces  -->
+							<xsl:if test="normalize-space(notification_data/request/display/publisher) or normalize-space(notification_data/request/display/place_of_publication) or normalize-space(notification_data/request/display/publication_date)">
+								<p style="{$fieldStyle}">
+									<xsl:if test="normalize-space(notification_data/request/display/publisher)">
+										<strong>@@publisher@@: </strong>
 										<xsl:value-of select="notification_data/request/display/publisher"/>
-										<!-- recordTitle.xsl -->
+										<xsl:text> </xsl:text>
 									</xsl:if>
-									<xsl:if test="notification_data/request/display/place_of_publication !=''">
+									<xsl:if test="normalize-space(notification_data/request/display/place_of_publication)">
 										<xsl:value-of select="notification_data/request/display/place_of_publication"/>
-										<!-- recordTitle.xsl -->
+										<xsl:text> </xsl:text>
 									</xsl:if>
-									<xsl:if test="notification_data/request/display/publication_date !=''">
-										<xsl:value-of select="notification_data/request/display/publication_date"/>
-										<!-- recordTitle.xsl -->
-									</xsl:if>
-								</td>
-							</tr>
-							<xsl:if test="notification_data/request/display/year !=''">
-								<tr>
-									<td>
-										<strong> @@year@@: </strong>
-										<xsl:value-of select="notification_data/request/display/year"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+									<xsl:value-of select="notification_data/request/display/publication_date"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/edition !=''">
-								<tr>
-									<td>
-										<strong> @@edition@@: </strong>
-										<xsl:value-of select="notification_data/request/display/edition"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/year)">
+								<p style="{$fieldStyle}">
+									<strong>@@year@@: </strong>
+									<xsl:value-of select="notification_data/request/display/year"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/call_number !=''">
-								<tr>
-									<td>
-										<strong> @@call_number@@: </strong>
-										<xsl:value-of select="notification_data/request/display/call_number"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/edition)">
+								<p style="{$fieldStyle}">
+									<strong>@@edition@@: </strong>
+									<xsl:value-of select="notification_data/request/display/edition"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/volume !=''">
-								<tr>
-									<td>
-										<strong> @@volume@@: </strong>
-										<xsl:value-of select="notification_data/request/display/volume"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/call_number)">
+								<p style="{$fieldStyle}">
+									<strong>@@call_number@@: </strong>
+									<xsl:value-of select="notification_data/request/display/call_number"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/issue !=''">
-								<tr>
-									<td>
-										<strong> @@issue@@: </strong>
-										<xsl:value-of select="notification_data/request/display/issue"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/volume)">
+								<p style="{$fieldStyle}">
+									<strong>@@volume@@: </strong>
+									<xsl:value-of select="notification_data/request/display/volume"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/source !=''">
-								<tr>
-									<td>
-										<strong> @@source@@: </strong>
-										<xsl:value-of select="notification_data/request/display/source"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/issue)">
+								<p style="{$fieldStyle}">
+									<strong>@@issue@@: </strong>
+									<xsl:value-of select="notification_data/request/display/issue"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/series_title_number !=''">
-								<tr>
-									<td>
-										<strong> @@series_title_number@@: </strong>
-										<xsl:value-of select="notification_data/request/display/series_title_number"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/source)">
+								<p style="{$fieldStyle}">
+									<strong>@@source@@: </strong>
+									<xsl:value-of select="notification_data/request/display/source"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/isbn !=''">
-								<tr>
-									<td>
-										<strong> @@isbn@@: </strong>
-										<xsl:value-of select="notification_data/request/display/isbn"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/series_title_number)">
+								<p style="{$fieldStyle}">
+									<strong>@@series_title_number@@: </strong>
+									<xsl:value-of select="notification_data/request/display/series_title_number"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/issn !=''">
-								<tr>
-									<td>
-										<strong> @@issn@@: </strong>
-										<xsl:value-of select="notification_data/request/display/issn"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/isbn)">
+								<p style="{$fieldStyle}">
+									<strong>@@isbn@@: </strong>
+									<xsl:value-of select="notification_data/request/display/isbn"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/doi !=''">
-								<tr>
-									<td>
-										<strong> @@doi@@: </strong>
-										<xsl:value-of select="notification_data/request/display/doi"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/issn)">
+								<p style="{$fieldStyle}">
+									<strong>@@issn@@: </strong>
+									<xsl:value-of select="notification_data/request/display/issn"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/pmid !=''">
-								<tr>
-									<td>
-										<strong> @@pmid@@: </strong>
-										<xsl:value-of select="notification_data/request/display/pmid"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/doi)">
+								<p style="{$fieldStyle}">
+									<strong>@@doi@@: </strong>
+									<xsl:value-of select="notification_data/request/display/doi"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/chapter !=''">
-								<tr>
-									<td>
-										<strong> @@chapter@@: </strong>
-										<xsl:value-of select="notification_data/request/display/chapter"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/pmid)">
+								<p style="{$fieldStyle}">
+									<strong>@@pmid@@: </strong>
+									<xsl:value-of select="notification_data/request/display/pmid"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/volume_bk !=''">
-								<tr>
-									<td>
-										<strong> @@volume@@: </strong>
-										<xsl:value-of select="notification_data/request/display/volume_bk"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/chapter)">
+								<p style="{$fieldStyle}">
+									<strong>@@chapter@@: </strong>
+									<xsl:value-of select="notification_data/request/display/chapter"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/part !=''">
-								<tr>
-									<td>
-										<strong> @@part@@: </strong>
-										<xsl:value-of select="notification_data/request/display/part"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/volume_bk)">
+								<p style="{$fieldStyle}">
+									<strong>@@volume@@: </strong>
+									<xsl:value-of select="notification_data/request/display/volume_bk"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/start_page !=''">
-								<tr>
-									<td>
-										<strong> @@start_page@@: </strong>
-										<xsl:value-of select="notification_data/request/display/start_page"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/part)">
+								<p style="{$fieldStyle}">
+									<strong>@@part@@: </strong>
+									<xsl:value-of select="notification_data/request/display/part"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/display/end_page !=''">
-								<tr>
-									<td>
-										<strong> @@end_page@@: </strong>
-										<xsl:value-of select="notification_data/request/display/end_page"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/start_page)">
+								<p style="{$fieldStyle}">
+									<strong>@@start_page@@: </strong>
+									<xsl:value-of select="notification_data/request/display/start_page"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/note !=''">
-								<tr>
-									<td>
-										<strong> @@request_note@@: </strong>
-										<xsl:value-of select="notification_data/request/note"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/display/end_page)">
+								<p style="{$fieldStyle}">
+									<strong>@@end_page@@: </strong>
+									<xsl:value-of select="notification_data/request/display/end_page"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/external_request_id !=''">
-								<tr>
-									<td>
-										<strong> @@request_id@@: </strong>
-										<xsl:value-of select="notification_data/request/external_request_id"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/note)">
+								<p style="{$fieldStyle}">
+									<strong>@@request_note@@: </strong>
+									<xsl:value-of select="notification_data/request/note"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/format_display !=''">
-								<tr>
-									<td>
-										<strong> @@request_format@@: </strong>
-										<xsl:value-of select="notification_data/request/format_display"/>
-										<!-- recordTitle.xsl -->
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/external_request_id)">
+								<p style="{$fieldStyle}">
+									<strong>@@request_id@@: </strong>
+									<xsl:value-of select="notification_data/request/external_request_id"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/request/max_fee !=''">
-								<tr>
-									<td>
-										<strong>@@maximum_fee@@: </strong>
-										<xsl:value-of select="notification_data/request/max_fee"/>
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/format_display)">
+								<p style="{$fieldStyle}">
+									<strong>@@request_format@@: </strong>
+									<xsl:value-of select="notification_data/request/format_display"/>
+								</p>
 							</xsl:if>
-						</table>
-						<br/>
-						<br/>
-						<table role='presentation'>
-							<tr>
-								<td>@@Type_1_Sincerely@@</td>
-							</tr>
-							<xsl:if test="notification_data/library/name !=''">
-								<tr>
-									<td>
-										<xsl:value-of select="notification_data/library/name"/>
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/request/max_fee)">
+								<p style="{$fieldStyle}">
+									<strong>@@maximum_fee@@: </strong>
+									<xsl:value-of select="notification_data/request/max_fee"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/library/address/line1 !=''">
-								<tr>
-									<td>
-										<xsl:value-of select="notification_data/library/address/line1"/>
-									</td>
-								</tr>
+						</div>
+						<!--  Signature  -->
+						<div style="margin:20px 0 0 0;">
+							<p style="{$fieldStyle}">@@Type_1_Sincerely@@</p>
+							<xsl:if test="normalize-space(notification_data/library/name)">
+								<p style="{$fieldStyle}">
+									<xsl:value-of select="notification_data/library/name"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/library/address/line2 !=''">
-								<tr>
-									<td>
-										<xsl:value-of select="notification_data/library/address/line2"/>
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/library/address/line1)">
+								<p style="{$fieldStyle}">
+									<xsl:value-of select="notification_data/library/address/line1"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/library/address/line3 !=''">
-								<tr>
-									<td>
-										<xsl:value-of select="notification_data/library/address/line3"/>
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/library/address/line2)">
+								<p style="{$fieldStyle}">
+									<xsl:value-of select="notification_data/library/address/line2"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/library/address/line4 !=''">
-								<tr>
-									<td>
-										<xsl:value-of select="notification_data/library/address/line4"/>
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/library/address/line3)">
+								<p style="{$fieldStyle}">
+									<xsl:value-of select="notification_data/library/address/line3"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/library/address/line5 !=''">
-								<tr>
-									<td>
-										<xsl:value-of select="notification_data/library/address/line5"/>
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/library/address/line4)">
+								<p style="{$fieldStyle}">
+									<xsl:value-of select="notification_data/library/address/line4"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/library/address/city !=''">
-								<tr>
-									<td>
-										<xsl:value-of select="notification_data/library/address/city"/>
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/library/address/line5)">
+								<p style="{$fieldStyle}">
+									<xsl:value-of select="notification_data/library/address/line5"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/library/address/country !=''">
-								<tr>
-									<td>
-										<xsl:value-of select="notification_data/library/address/country"/>
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/library/address/city)">
+								<p style="{$fieldStyle}">
+									<xsl:value-of select="notification_data/library/address/city"/>
+								</p>
 							</xsl:if>
-							<xsl:if test="notification_data/signature_email !=''">
-								<tr>
-									<td>
-										<xsl:value-of select="notification_data/signature_email"/>
-									</td>
-								</tr>
+							<xsl:if test="normalize-space(notification_data/library/address/country)">
+								<p style="{$fieldStyle}">
+									<xsl:value-of select="notification_data/library/address/country"/>
+								</p>
 							</xsl:if>
-						</table>
+							<xsl:if test="normalize-space(notification_data/signature_email)">
+								<p style="{$fieldStyle}">
+									<xsl:value-of select="notification_data/signature_email"/>
+								</p>
+							</xsl:if>
+						</div>
 					</div>
 				</div>
 				<xsl:call-template name="lastFooter"/>
-				<!-- footer.xsl -->
+				<!--  footer.xsl  -->
 			</body>
 		</html>
 	</xsl:template>
